@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Descargar TikTok sin marca de agua</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Descargar Video de TikTok</h1>
+
+    <form method="POST">
+      <label for="url">URL del video:</label>
+      <input type="text" id="url" name="url" required value="{{ url or '' }}">
+
+      <button type="submit" name="ver_formatos">Ver formatos disponibles</button>
+
+      {% if formatos %}
+        <label for="formato">ID del formato:</label>
+        <input type="text" id="formato" name="formato" required>
+
+        <label for="nombre_archivo">Nombre del archivo (opcional):</label>
+        <input type="text" id="nombre_archivo" name="nombre_archivo" placeholder="video.mp4">
+
+        <button type="submit" name="descargar">Descargar video</button>
+
+        <pre class="formatos">{{ formatos }}</pre>
+      {% endif %}
+    </form>
+
+    {% if mensaje %}
+      <p class="mensaje">{{ mensaje }}</p>
+    {% endif %}
+  </div>
+</body>
+</html>
