@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <title>Descargar TikTok sin marca de agua</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
   <div class="container">
     <h1>Descargar Video de TikTok</h1>
@@ -16,21 +18,28 @@
       <button type="submit" name="ver_formatos">Ver formatos disponibles</button>
 
       {% if formatos %}
-        <label for="formato">ID del formato:</label>
-        <input type="text" id="formato" name="formato" required>
+      <label for="formato">ID del formato:</label>
+      <input type="text" id="formato" name="formato" required>
 
-        <label for="nombre_archivo">Nombre del archivo (opcional):</label>
-        <input type="text" id="nombre_archivo" name="nombre_archivo" placeholder="video.mp4">
+      <label for="nombre_archivo">Nombre del archivo (opcional):</label>
+      <input type="text" id="nombre_archivo" name="nombre_archivo" placeholder="video.mp4">
 
-        <button type="submit" name="descargar">Descargar video</button>
+      <label for="ruta_destino">Ruta de destino (opcional):</label>
+      <input type="text" id="ruta_destino" name="ruta_destino" placeholder="Por defecto: carpeta Descargas">
 
-        <pre class="formatos">{{ formatos }}</pre>
+
+      <button type="submit" name="descargar">Descargar video</button>
+
+      <pre class="formatos">{{ formatos }}</pre>
       {% endif %}
     </form>
 
+    <p style="font-size: 0.9em; color: #555;">Si no indicas una ruta, se usará: <code>{{ default_path }}</code></p>
+
     {% if mensaje %}
-      <p class="mensaje">{{ mensaje }}</p>
+    <p class="mensaje">{{ mensaje }}</p>
     {% endif %}
   </div>
 </body>
+
 </html>
